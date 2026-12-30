@@ -1,0 +1,29 @@
+
+:root {
+  color-scheme: dark;
+
+  /* Background */
+  --color-bg: #03050A;
+  --color-bg-soft: #080B18;
+
+  /* Primary identity */
+  --color-cyan: #00CFE8;
+  --color-blue: #327BFF;
+
+  /* Secondary accents */
+  --color-violet: #7650FF;
+  --color-pink: #E94CCB;
+
+  /* Typography */
+  --color-text: #F4F5FB;
+  --color-muted: #A4A7B8;
+
+  /* UI */
+  --color-line: rgba(0, 207, 232, 0.35);
+
+  --font-sans: Inter, "Segoe UI", Arial, sans-serif;
+
+  /* Layout */
+  --content-width: 1320px;
+  --page-gutter: clamp(22px, 5.6vw, 84px);
+}

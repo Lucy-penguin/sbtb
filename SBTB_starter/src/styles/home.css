@@ -1,0 +1,812 @@
+
+/* =========================================================
+   SBTB — HOME PAGE
+   Shared background / transparent content sections
+   ========================================================= */
+
+
+/* =========================================================
+   01. SECTION SETTINGS
+   ========================================================= */
+
+:root {
+  --section-height: 680px;
+  --section-padding: clamp(60px, 8vw, 110px);
+}
+
+
+/* =========================================================
+   02. BRAND / LOGO SPACE
+   Logo is included in the global background image
+   ========================================================= */
+
+/* =========================================================
+   02. BRAND / LOGO
+   ========================================================= */
+
+.brand {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  place-items: center;
+
+  min-height: clamp(280px, 29vw, 390px);
+  padding: 20px var(--page-gutter);
+
+  background: transparent;
+}
+
+/* Odstraníme starou černou vrstvu */
+.brand::before {
+  display: none;
+}
+
+.brand__link {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+  width: min(82vw, 1040px);
+}
+
+.brand__logo {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+}
+
+
+/* =========================================================
+   03. SHARED TEXT ELEMENTS
+   ========================================================= */
+
+.section-kicker,
+.eyebrow {
+  margin: 0;
+
+  color: var(--color-cyan);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  line-height: 1.6;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   04. HERO SECTION
+   ========================================================= */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  place-items: center;
+
+  min-height: var(--section-height);
+  padding: var(--section-padding) var(--page-gutter);
+
+  overflow: hidden;
+
+  background: transparent;
+}
+
+
+.hero__content {
+  position: relative;
+  z-index: 3;
+
+  width: min(100%, 900px);
+
+  text-align: center;
+
+}
+
+
+.hero h1 {
+  margin: 28px 0 22px;
+
+  color: var(--color-text);
+
+  font-size: clamp(42px, 6.5vw, 86px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.055em;
+}
+
+.hero h1 span {
+  display: inline-block;
+
+  background: linear-gradient(
+    100deg,
+    #00D5E8 0%,
+    #168BFA 38%,
+    #7650FF 72%,
+    #E94CCB 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__copy {
+  max-width: 580px;
+  margin: 0 auto;
+
+  color: #B4B6C3;
+
+  font-size: clamp(14px, 1.3vw, 17px);
+  line-height: 1.9;
+}
+
+
+/* =========================================================
+   05. HERO BUTTON
+   ========================================================= */
+
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  margin-top: 38px;
+  padding: 15px 25px;
+
+  border: 1px solid rgba(0, 207, 232, 0.55);
+  border-radius: 50px;
+
+  color: var(--color-text);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+
+  background: rgba(3, 5, 10, 0.30);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.pill-button:hover {
+  transform: translateY(-3px);
+
+  border-color: var(--color-cyan);
+
+  background: rgba(0, 207, 232, 0.10);
+
+  box-shadow:
+    0 0 20px rgba(0, 207, 232, 0.16),
+    0 0 40px rgba(50, 123, 255, 0.10);
+}
+
+.pill-button__icon {
+  color: var(--color-cyan);
+  font-size: 17px;
+  line-height: 1;
+}
+
+
+/* =========================================================
+   06. HERO DECORATIONS
+   Old ambient effects and geometric lines removed
+   ========================================================= */
+
+.hero__glow,
+.hero__orbit {
+  display: none;
+}
+
+.hero__index {
+  display: none;
+}
+
+
+/* =========================================================
+   07. INTRO / MANIFESTO SECTION
+   ========================================================= */
+
+.intro {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: var(--section-height);
+  padding: var(--section-padding) var(--page-gutter);
+
+  text-align: center;
+
+  background: transparent;
+}
+
+.intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(3, 5, 10, 0.12),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+.intro .section-kicker {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.intro h2 {
+  position: relative;
+
+  max-width: 1000px;
+  margin: 0;
+
+  color: var(--color-text);
+
+  font-size: clamp(24px, 3.2vw, 43px);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.025em;
+}
+
+.intro__support {
+  position: relative;
+
+  margin: 35px 0 0;
+
+  color: var(--color-cyan);
+
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+
+/* =========================================================
+   08. FEATURED PHOTOGRAPHY
+   ========================================================= */
+
+.featured {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(18px, 3vw, 35px);
+
+  min-height: var(--section-height);
+  padding: 75px var(--page-gutter);
+
+  background: transparent;
+}
+
+.photo-card {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  max-width: 590px;
+  height: min(420px, 62vh);
+
+  justify-self: center;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(164, 167, 184, 0.22);
+
+  background: #080B18;
+
+  transition:
+    transform 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+.photo-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    transparent 45%,
+    rgba(3, 5, 10, 0.82) 100%
+  );
+
+  pointer-events: none;
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.7s ease,
+    filter 0.7s ease;
+}
+
+.photo-card:hover {
+  transform: translateY(-6px);
+
+  border-color: rgba(0, 207, 232, 0.5);
+
+  box-shadow:
+    0 12px 45px rgba(0, 0, 0, 0.35),
+    0 0 25px rgba(0, 207, 232, 0.08);
+}
+
+.photo-card:hover img {
+  transform: scale(1.045);
+  filter: saturate(1.08);
+}
+
+.photo-card__label {
+  position: absolute;
+  z-index: 2;
+
+  left: 25px;
+  bottom: 25px;
+
+  color: var(--color-text);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+
+/* =========================================================
+   09. CLOSING / CONTACT SECTION
+   ========================================================= */
+
+.closing {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: var(--section-height);
+  padding: 90px var(--page-gutter) 110px;
+
+  overflow: hidden;
+
+  background: transparent;
+}
+
+.closing__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(3, 5, 10, 0.08),
+    transparent 75%
+  );
+
+  pointer-events: none;
+}
+
+.closing__content {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+}
+
+.closing__content .section-kicker {
+  margin-bottom: 35px;
+}
+
+
+/* =========================================================
+   10. SOCIAL LINKS
+   ========================================================= */
+
+.social-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.social-link {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  border: 1px solid rgba(0, 207, 232, 0.45);
+  border-radius: 50%;
+
+  color: var(--color-text);
+
+  font-size: 21px;
+
+  background: rgba(3, 5, 10, 0.35);
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.social-link svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.social-link:hover {
+  transform: translateY(-4px);
+
+  color: var(--color-cyan);
+  border-color: var(--color-cyan);
+
+  background: rgba(0, 207, 232, 0.08);
+
+  box-shadow: 0 0 22px rgba(0, 207, 232, 0.16);
+}
+
+.social-link--instagram:hover {
+  color: #E94CCB;
+  border-color: #E94CCB;
+
+  box-shadow: 0 0 22px rgba(233, 76, 203, 0.18);
+}
+
+.closing__note {
+  margin: 30px 0 20px;
+
+  color: var(--color-muted);
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   11. CONTACT LINK
+   ========================================================= */
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding-bottom: 7px;
+
+  border-bottom: 1px solid rgba(0, 207, 232, 0.5);
+
+  color: var(--color-text);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.text-link span {
+  color: var(--color-cyan);
+  font-size: 15px;
+}
+
+.text-link:hover {
+  color: var(--color-cyan);
+  border-color: var(--color-violet);
+}
+
+
+/* =========================================================
+   12. FOOTER
+   ========================================================= */
+
+.site-footer {
+  position: absolute;
+  z-index: 2;
+
+  right: var(--page-gutter);
+  bottom: 25px;
+  left: var(--page-gutter);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding-top: 18px;
+
+  border-top: 1px solid rgba(164, 167, 184, 0.16);
+
+  color: rgba(164, 167, 184, 0.65);
+
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+
+/* =========================================================
+   13. SCROLL REVEAL ANIMATION
+   ========================================================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   14. ANIMATIONS
+   ========================================================= */
+
+@keyframes glow-drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(35px, -25px) scale(1.12);
+  }
+}
+
+
+/* =========================================================
+   15. TABLET RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .featured {
+    gap: 18px;
+    padding-right: 35px;
+    padding-left: 35px;
+  }
+
+  .photo-card {
+    height: 360px;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 7vw, 68px);
+  }
+
+  .intro h2 {
+    font-size: clamp(24px, 4vw, 36px);
+  }
+
+}
+
+
+/* =========================================================
+   16. MOBILE RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  :root {
+    --section-padding: 65px;
+  }
+
+  /* BRAND */
+
+  .brand {
+    min-height: 230px;
+    padding: 35px 20px;
+  }
+
+  /* HERO */
+
+  .hero {
+    min-height: 620px;
+    padding: 70px 24px;
+  }
+
+  .hero__content {
+    width: 100%;
+  }
+
+  .hero h1 {
+    margin: 25px 0 20px;
+    font-size: clamp(40px, 10vw, 58px);
+    line-height: 1.12;
+  }
+
+  .hero__copy {
+    max-width: 440px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .hero .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+  }
+
+  .pill-button {
+    margin-top: 30px;
+    padding: 14px 22px;
+  }
+
+  .hero__index {
+    right: 24px;
+    bottom: 20px;
+    font-size: 9px;
+  }
+
+  /* INTRO */
+
+  .intro {
+    min-height: 580px;
+    padding: 75px 28px;
+  }
+
+  .intro .section-kicker {
+    margin-bottom: 25px;
+  }
+
+  .intro h2 {
+    font-size: clamp(23px, 6vw, 31px);
+    line-height: 1.5;
+  }
+
+  .intro__support {
+    max-width: 300px;
+    margin-top: 28px;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  /* FEATURED */
+
+  .featured {
+    grid-template-columns: 1fr;
+    min-height: 0;
+
+    gap: 22px;
+    padding: 65px 24px;
+  }
+
+  .photo-card {
+    width: 100%;
+    max-width: 540px;
+    height: auto;
+    aspect-ratio: 1.15 / 1;
+  }
+
+  .photo-card__label {
+    left: 18px;
+    bottom: 18px;
+    font-size: 9px;
+  }
+
+  /* CLOSING */
+
+  .closing {
+    min-height: 580px;
+    padding: 80px 24px 105px;
+  }
+
+  .closing__content .section-kicker {
+    margin-bottom: 30px;
+  }
+
+  .closing__note {
+    max-width: 300px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  /* FOOTER */
+
+  .site-footer {
+    right: 24px;
+    bottom: 20px;
+    left: 24px;
+
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    text-align: center;
+    font-size: 8px;
+  }
+
+}
+
+
+/* =========================================================
+   17. SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .hero__copy {
+    font-size: 13px;
+  }
+
+  .intro h2 {
+    font-size: 22px;
+  }
+
+  .section-kicker,
+  .eyebrow {
+    font-size: 9px;
+  }
+
+  .photo-card {
+    aspect-ratio: 1 / 1;
+  }
+
+}
+
+
+/* =========================================================
+   18. REDUCED MOTION ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+
+
+}
